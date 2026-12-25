@@ -113,10 +113,10 @@ def extract_information(raw_text):
                  if any(len(w) >= 3 and w.lower() in user for w in c.split())),
                 candidates[0],
             )
-            name = f"Possible: {best}"
+            name = best
 
     if company == "Not found":
-        excluded = {name.replace("Possible: ", "").strip().lower(), job_title.lower()}
+        excluded = {name.strip().lower(), job_title.lower()}
         for line in lines:
             candidate = _clean_candidate_line(line, phone, email, website)
             words = candidate.split()
@@ -133,7 +133,7 @@ def extract_information(raw_text):
                     continue
             if 1 <= len(words) <= 4 and len(candidate) >= 3:
                 if lowered not in {"email", "phone", "website", "fax", "tel", "mobile"}:
-                    company = f"Possible: {candidate}"
+                    company = candidate
                     break
 
     return {
